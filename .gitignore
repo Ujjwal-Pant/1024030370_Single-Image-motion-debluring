@@ -1,0 +1,13 @@
+﻿.venv/
+__pycache__/
+*.pyc
+
+GOPRO_Large/
+weights/
+results/
+
+third_party/
+
+*.h5
+*.pth
+*.zip
