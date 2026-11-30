@@ -373,6 +373,7 @@ def build_cvpr_html(
     (2) <b>Metric convention instability:</b> 3-D kernel SSIM vs. per-channel 2-D SSIM produces a {float(arm_b['ssim_3d'])-float(arm_b['ssim_ch']):.4f} gap on NAFNet-width32, larger than typical inter-paper gains;
     (3) <b>Missing validation split:</b> GoPro ships 22 training and 11 test sequences only, risking test-set leakage; and
     (4) <b>Sequence dependence:</b> 1,111 test frames derive from 11 videos, so the video sequence (not the frame) is the independent statistical unit.
+    All code, configuration files, and committed execution logs are available at <a href="{html.escape(github_url)}">{html.escape(github_url)}</a>.
   </p>
 
   <h2>2. Related Work</h2>
@@ -556,7 +557,7 @@ def build_cvpr_html(
 
   <h2>9. Contribution Statement &amp; AI Declaration</h2>
   <p>
-    <b>Contribution Statement:</b> Ujjwal Pant (1024030370) designed the study, formulated the sessional proposal, executed all experimental phases, audited protocol discrepancies, and authored the report and presentation.
+    <b>Contribution Statement:</b> Ujjwal Pant (1024030370) designed the study, formulated the sessional proposal, executed all experimental phases, audited protocol discrepancies, and authored the report and presentation. Code repository: <a href="{html.escape(github_url)}">{html.escape(github_url)}</a>.
   </p>
   <p>
     <b>AI-Assistance Declaration:</b> AI coding assistance was used for plotting helpers, HTML/LaTeX formatting, and documentation drafting. All experimental design, control checks, execution logs, and reported numbers were run and verified locally by the author.
