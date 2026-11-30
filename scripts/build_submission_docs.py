@@ -883,7 +883,7 @@ def build_readme(
 
 
 def create_submission_zip(zip_path: Path, pdf_path: Path, pptx_path: Path) -> None:
-    """Create submission ZIP containing PDF report, PPTX, and clean results (no checkpoints/large predictions)."""
+    """Create submission ZIP containing PDF report, PPTX, results (figures/tables/logs), and clean reproduction code."""
     if zip_path.exists():
         zip_path.unlink()
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
@@ -894,11 +894,22 @@ def create_submission_zip(zip_path: Path, pdf_path: Path, pptx_path: Path) -> No
             if not sdir.exists():
                 continue
             for fp in sorted(sdir.rglob("*")):
-                if fp.is_dir():
+                if fp.is_dir() or fp.suffix.lower() in (".pth", ".h5", ".pt") or fp.stat().st_size > 50 * 1024 * 1024:
                     continue
-                if fp.suffix.lower() in (".pth", ".h5", ".pt"):
-                    continue
-                if fp.stat().st_size > 50 * 1024 * 1024:
+                zf.write(fp, arcname=str(fp.relative_to(ROOT)))
+
+        # Also include reproduction code, scripts, configs, and documentation for offline grading
+        for root_file in ["README.md", "requirements.txt", "run_all.sh", "LICENSE"]:
+            rf = ROOT / root_file
+            if rf.exists():
+                zf.write(rf, arcname=root_file)
+
+        for code_dir in ["configs", "src", "scripts"]:
+            cdir = ROOT / code_dir
+            if not cdir.exists():
+                continue
+            for fp in sorted(cdir.rglob("*")):
+                if fp.is_dir() or "__pycache__" in fp.parts or fp.suffix.lower() in (".pyc", ".pth", ".h5", ".pt"):
                     continue
                 zf.write(fp, arcname=str(fp.relative_to(ROOT)))
 
