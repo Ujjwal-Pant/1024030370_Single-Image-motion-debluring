@@ -2,7 +2,7 @@
 
 Gated, negative-controlled evaluation and zero-inference-cost fine-tuning study comparing **NAFNet-width32** and **DeblurGAN-v2** (`FPN-Inception`, `FPN-MobileNet`) on **GOPRO_Large**.
 
-- **Repository:** https://github.com/USERNAME/UCS532-P06-Motion-Deblurring
+- **Repository:** https://github.com/Ujjwal-Pant/1024030370_Single-Image-motion-debluring
 - **Course / Problem:** UCS532 · Problem P06 | **Author:** Ujjwal Pant (`1024030370`)
 - **Pre-registered Weakness Target (Sec. 5.6):** `residual_blur` (triggered because Arm B dev p95 equivalent halo `4.637% < 5.0%`)
 
