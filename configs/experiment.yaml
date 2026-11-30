@@ -1,0 +1,76 @@
+seed: 42
+dataset:
+  root: GOPRO_Large
+  train_sequences:
+  - GOPR0372_07_00
+  - GOPR0372_07_01
+  - GOPR0374_11_01
+  - GOPR0374_11_02
+  - GOPR0374_11_03
+  - GOPR0378_13_00
+  - GOPR0379_11_00
+  - GOPR0380_11_00
+  - GOPR0384_11_01
+  - GOPR0384_11_02
+  - GOPR0384_11_03
+  - GOPR0384_11_04
+  - GOPR0385_11_00
+  - GOPR0386_11_00
+  - GOPR0857_11_00
+  - GOPR0868_11_01
+  - GOPR0868_11_02
+  - GOPR0881_11_00
+  dev_sequences:
+  - GOPR0374_11_00
+  - GOPR0477_11_00
+  - GOPR0871_11_01
+  - GOPR0884_11_00
+  test_sequences:
+  - GOPR0384_11_00
+  - GOPR0384_11_05
+  - GOPR0385_11_01
+  - GOPR0396_11_00
+  - GOPR0410_11_00
+  - GOPR0854_11_00
+  - GOPR0862_11_00
+  - GOPR0868_11_00
+  - GOPR0869_11_00
+  - GOPR0871_11_00
+  - GOPR0881_11_01
+ringing_index:
+  r: 2
+  tau: 0.05
+  d: 8
+  sigma: 1.0
+  c_radius: 8
+training_loss:
+  r: 3
+  tau: 0.08
+  d: 5
+  sigma: 1.0
+  c_radius: 6
+weakness_selection:
+  threshold_eq_halo_pct: 5.0
+  confirmed_target: residual_blur
+  dev_p95_eq_halo_pct: 4.63721583636662
+intervention:
+  frozen: true
+  lambda_overshoot: 2.0
+  lr: 5.0e-05
+  batch_size: 4
+  patch_size: 256
+  total_iters: 1000
+  seeds:
+  - 101
+  - 202
+  - 303
+  e2_margin: 0.5
+  operating_alphas:
+  - 0.5
+  - 0.6
+  - 0.7
+  - 0.8
+  - 0.9
+  - 1.0
+  - 1.1
+  - 1.2

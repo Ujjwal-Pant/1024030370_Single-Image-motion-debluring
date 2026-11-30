@@ -1,0 +1,57 @@
+    eval 200/215 (290.8s)
+    eval 215/215 (314.1s)
+[DEV BASELINE B | target=residual_blur] PSNR=33.7415, RI_p95=0.874%, EGR=0.9366, EGR_heavy=0.9077
+  [ArmC_tune seed=42] iter 250/400 | L_psnr=-35.1000 | L_aux=0.06528 | lr=1.55e-05 | 192.9s
+  [ArmC_tune seed=42] iter 400/400 | L_psnr=-35.5472 | L_aux=0.06836 | lr=1.00e-07 | 304.4s
+    eval 200/215 (287.4s)
+    eval 215/215 (309.5s)
+  [TUNE Arm C lr=5e-05] PSNR=33.7183 | EGR_heavy@B=0.8988 | RI_p95@B=0.933%
+  [ArmC_tune seed=42] iter 250/400 | L_psnr=-34.9845 | L_aux=0.06805 | lr=6.18e-05 | 174.8s
+  [ArmC_tune seed=42] iter 400/400 | L_psnr=-35.4761 | L_aux=0.07019 | lr=1.00e-07 | 279.8s
+    eval 200/215 (280.2s)
+    eval 215/215 (301.5s)
+  [TUNE Arm C lr=2e-04] PSNR=33.6198 | EGR_heavy@B=0.9009 | RI_p95@B=1.047%
+  [ArmD_lam2 seed=42] iter 250/400 | L_psnr=-35.0945 | L_aux=0.05812 | lr=1.55e-05 | 175.6s
+  [ArmD_lam2 seed=42] iter 400/400 | L_psnr=-35.5426 | L_aux=0.06120 | lr=1.00e-07 | 280.5s
+    eval 200/215 (280.4s)
+    eval 215/215 (302.4s)
+  [TUNE Arm D lam=  2.0 lr=5e-05] PSNR=33.7038 (d=-0.0144) | gain=+25.8% | feasible=True
+  [ArmD_lam20 seed=42] iter 250/400 | L_psnr=-34.8749 | L_aux=0.03230 | lr=1.55e-05 | 174.5s
+  [ArmD_lam20 seed=42] iter 400/400 | L_psnr=-35.3461 | L_aux=0.03486 | lr=1.00e-07 | 279.2s
+    eval 200/215 (282.4s)
+    eval 215/215 (303.9s)
+  [TUNE Arm D lam= 20.0 lr=5e-05] PSNR=33.3978 (d=-0.3204) | gain=+34.4% | feasible=False
+  [ArmD_lam200 seed=42] iter 250/400 | L_psnr=-33.3462 | L_aux=0.00915 | lr=1.55e-05 | 174.9s
+  [ArmD_lam200 seed=42] iter 400/400 | L_psnr=-33.8729 | L_aux=0.00998 | lr=1.00e-07 | 282.8s
+    eval 200/215 (326.0s)
+    eval 215/215 (351.0s)
+  [TUNE Arm D lam=200.0 lr=5e-05] PSNR=31.6141 (d=-2.1041) | gain=+100.0% | feasible=False
+  [ArmD_lam2 seed=42] iter 250/400 | L_psnr=-34.9754 | L_aux=0.06008 | lr=6.18e-05 | 209.3s
+  [ArmD_lam2 seed=42] iter 400/400 | L_psnr=-35.4721 | L_aux=0.06200 | lr=1.00e-07 | 327.6s
+    eval 200/215 (348.7s)
+    eval 215/215 (377.1s)
+  [TUNE Arm D lam=  2.0 lr=2e-04] PSNR=33.6047 (d=-0.0150) | gain=+24.7% | feasible=True
+  [ArmD_lam20 seed=42] iter 250/400 | L_psnr=-34.7293 | L_aux=0.03175 | lr=6.18e-05 | 275.7s
+  [ArmD_lam20 seed=42] iter 400/400 | L_psnr=-35.2537 | L_aux=0.03413 | lr=1.00e-07 | 489.3s
+    eval 200/215 (428.0s)
+    eval 215/215 (478.6s)
+  [TUNE Arm D lam= 20.0 lr=2e-04] PSNR=33.2677 (d=-0.3521) | gain=+42.1% | feasible=False
+  [ArmD_lam200 seed=42] iter 250/400 | L_psnr=-33.1544 | L_aux=0.00829 | lr=6.18e-05 | 493.9s
+  [ArmD_lam200 seed=42] iter 400/400 | L_psnr=-33.7187 | L_aux=0.00856 | lr=1.00e-07 | 742.4s
+    eval 200/215 (377.5s)
+    eval 215/215 (402.1s)
+  [TUNE Arm D lam=200.0 lr=2e-04] PSNR=31.3383 (d=-2.2814) | gain=+20.5% | feasible=False
+    eval 200/215 (330.5s)
+    eval 215/215 (355.1s)
+  [TUNE E2 param=0.15] PSNR=33.6413 | EGR_heavy@B=0.8578 | RI_p95@B=1.076%
+    eval 200/215 (335.1s)
+    eval 215/215 (360.0s)
+  [TUNE E2 param=0.30] PSNR=33.3920 | EGR_heavy@B=0.8847 | RI_p95@B=1.276%
+    eval 200/215 (299.1s)
+    eval 215/215 (319.3s)
+  [TUNE E2 param=0.50] PSNR=32.8969 | EGR_heavy@B=0.9201 | RI_p95@B=2.003%
+    eval 200/215 (273.0s)
+    eval 215/215 (296.7s)
+  [TUNE E2 param=0.80] PSNR=31.9671 | EGR_heavy@B=0.8806 | RI_p95@B=3.074%
+
+=== DEV TUNING COMPLETE & FROZEN (residual_blur): lr=5e-05, lam=2.0, iters=1000, e2=0.5 ===

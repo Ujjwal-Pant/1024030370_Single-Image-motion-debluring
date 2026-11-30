@@ -1,0 +1,45 @@
+  [ArmC seed=101] iter 250/1000 | L_psnr=-35.0901 | L_aux=0.06679 | lr=4.27e-05 | 171.2s
+  [ArmC seed=101] iter 500/1000 | L_psnr=-34.4900 | L_aux=0.07262 | lr=2.50e-05 | 431.1s
+  [ArmC seed=101] iter 750/1000 | L_psnr=-34.8522 | L_aux=0.07003 | lr=7.41e-06 | 660.0s
+  [ArmC seed=101] iter 1000/1000 | L_psnr=-35.1493 | L_aux=0.06217 | lr=1.00e-07 | 892.7s
+  [ArmD seed=101] iter 250/1000 | L_psnr=-35.0830 | L_aux=0.05934 | lr=4.27e-05 | 210.0s
+  [ArmD seed=101] iter 500/1000 | L_psnr=-34.4830 | L_aux=0.06450 | lr=2.50e-05 | 457.5s
+  [ArmD seed=101] iter 750/1000 | L_psnr=-34.8448 | L_aux=0.06205 | lr=7.41e-06 | 678.4s
+  [ArmD seed=101] iter 1000/1000 | L_psnr=-35.1431 | L_aux=0.05495 | lr=1.00e-07 | 875.9s
+  [ArmC seed=202] iter 250/1000 | L_psnr=-35.0458 | L_aux=0.06374 | lr=4.27e-05 | 213.9s
+  [ArmC seed=202] iter 500/1000 | L_psnr=-35.0211 | L_aux=0.06868 | lr=2.50e-05 | 399.8s
+  [ArmC seed=202] iter 750/1000 | L_psnr=-34.8642 | L_aux=0.06526 | lr=7.41e-06 | 551.3s
+  [ArmC seed=202] iter 1000/1000 | L_psnr=-35.4391 | L_aux=0.06029 | lr=1.00e-07 | 704.0s
+  [ArmD seed=202] iter 250/1000 | L_psnr=-35.0382 | L_aux=0.05682 | lr=4.27e-05 | 152.6s
+  [ArmD seed=202] iter 500/1000 | L_psnr=-35.0140 | L_aux=0.06145 | lr=2.50e-05 | 347.9s
+  [ArmD seed=202] iter 750/1000 | L_psnr=-34.8570 | L_aux=0.05807 | lr=7.41e-06 | 575.1s
+  [ArmD seed=202] iter 1000/1000 | L_psnr=-35.4331 | L_aux=0.05340 | lr=1.00e-07 | 728.0s
+  [ArmC seed=303] iter 250/1000 | L_psnr=-34.8173 | L_aux=0.06962 | lr=4.27e-05 | 154.2s
+  [ArmC seed=303] iter 500/1000 | L_psnr=-34.7209 | L_aux=0.06540 | lr=2.50e-05 | 310.6s
+  [ArmC seed=303] iter 750/1000 | L_psnr=-34.9906 | L_aux=0.06658 | lr=7.41e-06 | 475.8s
+  [ArmC seed=303] iter 1000/1000 | L_psnr=-34.3463 | L_aux=0.07143 | lr=1.00e-07 | 743.8s
+  [ArmD seed=303] iter 250/1000 | L_psnr=-34.8090 | L_aux=0.06172 | lr=4.27e-05 | 155.2s
+  [ArmD seed=303] iter 500/1000 | L_psnr=-34.7126 | L_aux=0.05795 | lr=2.50e-05 | 313.4s
+  [ArmD seed=303] iter 750/1000 | L_psnr=-34.9834 | L_aux=0.05886 | lr=7.41e-06 | 523.3s
+  [ArmD seed=303] iter 1000/1000 | L_psnr=-34.3371 | L_aux=0.06293 | lr=1.00e-07 | 765.3s
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+Loading model from: C:\Users\ujjwa\Documents\CV\.venv\lib\site-packages\lpips\weights\v0.1\alex.pth
+
+--- Evaluating Frozen Arms on Dev (criterion a) ---
+    eval 200/430 (386.3s)
+    eval 400/430 (797.3s)
+    eval 430/430 (867.1s)
+    eval 200/430 (402.3s)
+    eval 400/430 (1054.9s)
+    eval 430/430 (1149.6s)
+    eval 200/430 (590.0s)
+    eval 400/430 (983.2s)
+    eval 430/430 (1040.0s)
+    eval 200/430 (391.3s)
+    eval 400/430 (771.4s)
+    eval 430/430 (828.6s)
+    eval 200/430 (379.8s)
+    eval 400/430 (759.8s)
+    eval 430/430 (844.5s)
+    eval 200/430 (547.2s)
+    eval 400/430 (1015.6s)

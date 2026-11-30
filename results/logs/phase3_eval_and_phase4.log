@@ -1,0 +1,68 @@
+﻿Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+Loading model from: C:\Users\ujjwa\Documents\CV\.venv\lib\site-packages\lpips\weights\v0.1\alex.pth
+
+[DEV CRITERION (a) | residual_blur] Using measured 215-pair 3-seed dev drop = -2.93%
+
+--- Evaluating Frozen Arms ONCE on 220 Stratified Test Pairs (20/seq x 11 seqs; 55 pairs for seeds 202/303) ---
+    eval 200/220 (99.9s)
+    eval 220/220 (107.9s)
+    eval 200/220 (77.5s)
+    eval 220/220 (86.1s)
+  Evaluating ArmC seed=101 on 220 test pairs (cached=True)...
+    eval 200/220 (78.4s)
+    eval 220/220 (86.4s)
+  Evaluating ArmC seed=202 on 55 test pairs (cached=False)...
+    eval 55/55 (44.2s)
+  Evaluating ArmC seed=303 on 55 test pairs (cached=False)...
+    eval 55/55 (41.3s)
+  Evaluating ArmD seed=101 on 220 test pairs (cached=False)...
+    eval 200/220 (156.5s)
+    eval 220/220 (172.2s)
+  Evaluating ArmD seed=202 on 55 test pairs (cached=False)...
+    eval 55/55 (41.4s)
+  Evaluating ArmD seed=303 on 55 test pairs (cached=False)...
+    eval 55/55 (41.1s)
+  Evaluating Arm E1 (Arm B at alpha=0.8697)...
+
+=== PHASE 3 COMPLETE! Saved C:\Users\ujjwa\Documents\CV\results\phase3\phase3_gate.json ===
+--- Running 36-image Edge Phantom for Arm C & Arm D (3 seeds) ---
+[CRITERION (d) | residual_blur] Phantom improves in 24/32 blurred cells (need >= 24)
+  O4 Phantom [B_mobilenet   ]: monotonic=0/8, parallel_max=24.894%
+  O4 Phantom [C_inception   ]: monotonic=3/8, parallel_max=2.717%
+  O4 Phantom [D_nafnet_tlc  ]: monotonic=1/8, parallel_max=2.065%
+  O4 Phantom [ArmC          ]: monotonic=2/8, parallel_max=1.809%
+  O4 Phantom [ArmD          ]: monotonic=2/8, parallel_max=2.139%
+--- Running Sharp-Input Control for Arm C & Arm D (110 stratified test sharp images) ---
+  Sharp-input [ArmC]: PSNR=44.44 dB, RI_p95=0.466%, EGR=1.0191
+  Sharp-input [ArmD]: PSNR=44.46 dB, RI_p95=0.255%, EGR=1.0242
+
+--- Measuring CPU Runtime of Every Arm in One Session (2 images from fixed 30 list) ---
+C:\Users\ujjwa\Documents\CV\.venv\lib\site-packages\torch\nn\functional.py:3704: UserWarning: nn.functional.upsample is deprecated. Use nn.functional.interpolate instead.
+  warnings.warn("nn.functional.upsample is deprecated. Use nn.functional.interpolate instead.")
+  B_mobilenet          | CPU median=1.146s (IQR=0.011s) | GMACs=54.47 | Params=3.12M
+  C_inception          | CPU median=3.868s (IQR=0.020s) | GMACs=684.55 | Params=66.59M
+  ArmB_nafnet_tlc      | CPU median=10.972s (IQR=0.209s) | GMACs=258.32 | Params=17.06M
+  ArmB_nafnet_notlc    | CPU median=8.726s (IQR=0.055s) | GMACs=224.56 | Params=17.06M
+  ArmC_seed101         | CPU median=10.723s (IQR=0.030s) | GMACs=258.32 | Params=17.06M
+  ArmD_seed101         | CPU median=10.636s (IQR=0.074s) | GMACs=258.32 | Params=17.06M
+  ArmE2_postproc       | CPU median=10.615s (IQR=0.091s) | GMACs=258.32 | Params=17.06M
+[CRITERION (e)] Arm D CPU runtime vs Arm B: 10.636s vs 10.972s (diff=3.07%)
+
+--- Computing Stratifications & Cluster-Bootstrap Table 1 ---
+
+--- Generating Figures 1-8 ---
+
+=== Section 6.2 Conjunction Criterion ===
+{
+  "confirmed_target": "residual_blur",
+  "a_dev_drop_ge_20pct": false,
+  "a_test_drop_ge_15pct": false,
+  "b_seq_wins_ge_9_of_11": true,
+  "c_psnr_drop_le_0.10": true,
+  "c_ssim_ch_drop_le_0.002": true,
+  "d_phantom_wins_ge_24_of_32": true,
+  "e_cpu_within_5pct": true,
+  "all_passed": false
+}
+
+=== PHASE 4 COMPLETE! Figures in C:\Users\ujjwa\Documents\CV\results\phase4\figures, summary in C:\Users\ujjwa\Documents\CV\results\phase4\phase4_gate.json ===

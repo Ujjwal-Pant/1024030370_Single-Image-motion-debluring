@@ -1,0 +1,186 @@
+{
+  "environment": {
+    "python": "3.9.13 (tags/v3.9.13:6de2ca5, May 17 2022, 16:36:42) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "torch": "1.11.0+cu113",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "cpu_count": 20,
+    "torch_num_threads": 14
+  },
+  "metric_cross_check": {
+    "max_psnr_diff": 7.105427357601002e-15,
+    "max_ssim3d_diff": 0.0,
+    "max_ssimch_diff": 7.216449660063518e-15
+  },
+  "calibration_curve": [
+    {
+      "amplitude_pct": 2.0,
+      "ri_mean": 0.4846052653265551,
+      "ri_p95": 1.734030922898433,
+      "real_dev_ri_p95": 0.11840187647097551
+    },
+    {
+      "amplitude_pct": 5.0,
+      "ri_mean": 1.2115131633163914,
+      "ri_p95": 4.335077307246072,
+      "real_dev_ri_p95": 0.8887597169528803
+    },
+    {
+      "amplitude_pct": 10.0,
+      "ri_mean": 2.4230263266327867,
+      "ri_p95": 8.670154614492166,
+      "real_dev_ri_p95": 2.868745039393963
+    },
+    {
+      "amplitude_pct": 15.0,
+      "ri_mean": 3.6345394899491894,
+      "ri_p95": 13.005231921738236,
+      "real_dev_ri_p95": 5.214943734425596
+    },
+    {
+      "amplitude_pct": 20.0,
+      "ri_mean": 4.846052653265585,
+      "ri_p95": 17.34030922898433,
+      "real_dev_ri_p95": 7.711072717543067
+    }
+  ],
+  "pair_shuffle_dev": {
+    "matched_psnr": 24.825174886910446,
+    "shuffled_psnr": 10.140386476504597,
+    "drop_db": 14.684788410405849
+  },
+  "dev_floor_summary": {
+    "psnr": 24.825174886910446,
+    "ssim_3d": 0.8470149056856022,
+    "ssim_ch": 0.7679504803906594,
+    "lpips": 0.32620297285706495,
+    "ri_total_mean": 3.70848477383347,
+    "ri_total_p95": 19.29667333630856,
+    "egr": 0.37732571417270455
+  },
+  "cpu_gpu_psnr_diff": 9.954919046606392e-05,
+  "cpu_timer_repeatability_pct": 4.758649776698863,
+  "fixed_30_runtime_list": [
+    {
+      "seq": "GOPR0384_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0384_11_00\\blur\\000001.png"
+    },
+    {
+      "seq": "GOPR0384_11_05",
+      "path": "GOPRO_Large\\test\\GOPR0384_11_05\\blur\\004001.png"
+    },
+    {
+      "seq": "GOPR0385_11_01",
+      "path": "GOPRO_Large\\test\\GOPR0385_11_01\\blur\\003011.png"
+    },
+    {
+      "seq": "GOPR0396_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0396_11_00\\blur\\000001.png"
+    },
+    {
+      "seq": "GOPR0410_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0410_11_00\\blur\\000101.png"
+    },
+    {
+      "seq": "GOPR0854_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0854_11_00\\blur\\000001.png"
+    },
+    {
+      "seq": "GOPR0862_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0862_11_00\\blur\\000001.png"
+    },
+    {
+      "seq": "GOPR0868_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0868_11_00\\blur\\000001.png"
+    },
+    {
+      "seq": "GOPR0869_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0869_11_00\\blur\\000001.png"
+    },
+    {
+      "seq": "GOPR0871_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0871_11_00\\blur\\000001.png"
+    },
+    {
+      "seq": "GOPR0881_11_01",
+      "path": "GOPRO_Large\\test\\GOPR0881_11_01\\blur\\000201.png"
+    },
+    {
+      "seq": "GOPR0384_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0384_11_00\\blur\\000034.png"
+    },
+    {
+      "seq": "GOPR0384_11_05",
+      "path": "GOPRO_Large\\test\\GOPR0384_11_05\\blur\\004034.png"
+    },
+    {
+      "seq": "GOPR0385_11_01",
+      "path": "GOPRO_Large\\test\\GOPR0385_11_01\\blur\\003044.png"
+    },
+    {
+      "seq": "GOPR0396_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0396_11_00\\blur\\000034.png"
+    },
+    {
+      "seq": "GOPR0410_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0410_11_00\\blur\\000145.png"
+    },
+    {
+      "seq": "GOPR0854_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0854_11_00\\blur\\000034.png"
+    },
+    {
+      "seq": "GOPR0862_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0862_11_00\\blur\\000026.png"
+    },
+    {
+      "seq": "GOPR0868_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0868_11_00\\blur\\000034.png"
+    },
+    {
+      "seq": "GOPR0869_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0869_11_00\\blur\\000034.png"
+    },
+    {
+      "seq": "GOPR0871_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0871_11_00\\blur\\000034.png"
+    },
+    {
+      "seq": "GOPR0881_11_01",
+      "path": "GOPRO_Large\\test\\GOPR0881_11_01\\blur\\000234.png"
+    },
+    {
+      "seq": "GOPR0384_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0384_11_00\\blur\\000067.png"
+    },
+    {
+      "seq": "GOPR0384_11_05",
+      "path": "GOPRO_Large\\test\\GOPR0384_11_05\\blur\\004067.png"
+    },
+    {
+      "seq": "GOPR0385_11_01",
+      "path": "GOPRO_Large\\test\\GOPR0385_11_01\\blur\\003077.png"
+    },
+    {
+      "seq": "GOPR0396_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0396_11_00\\blur\\000067.png"
+    },
+    {
+      "seq": "GOPR0410_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0410_11_00\\blur\\000190.png"
+    },
+    {
+      "seq": "GOPR0854_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0854_11_00\\blur\\000067.png"
+    },
+    {
+      "seq": "GOPR0862_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0862_11_00\\blur\\000052.png"
+    },
+    {
+      "seq": "GOPR0868_11_00",
+      "path": "GOPRO_Large\\test\\GOPR0868_11_00\\blur\\000067.png"
+    }
+  ]
+}

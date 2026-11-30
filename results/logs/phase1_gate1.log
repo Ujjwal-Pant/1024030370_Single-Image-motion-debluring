@@ -1,0 +1,30 @@
+Environment: {
+  "python": "3.9.13 (tags/v3.9.13:6de2ca5, May 17 2022, 16:36:42) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "torch": "1.11.0+cu113",
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "cpu_count": 20,
+  "torch_num_threads": 14
+}
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+Loading model from: C:\Users\ujjwa\Documents\CV\.venv\lib\site-packages\lpips\weights\v0.1\alex.pth
+[CHECK] Metric cross-check (20 images): max_psnr_diff=0.000000 dB, max_ssim3d_diff=0.000000, max_ssimch_diff=0.000000
+[PASS] Metric implementations agree within (0.01 dB, 0.001)
+[PASS] Synthetic edge unit test: RI+p95=10.00%, RI-p95=5.00%
+[PASS] GT vs GT = 0 and 1-2 px shifts = 0
+  Injected halo  2.0% -> step RI_mean=0.485%, step RI_p95=1.734% | real dev RI_p95=0.118%
+  Injected halo  5.0% -> step RI_mean=1.212%, step RI_p95=4.335% | real dev RI_p95=0.889%
+  Injected halo 10.0% -> step RI_mean=2.423%, step RI_p95=8.670% | real dev RI_p95=2.869%
+  Injected halo 15.0% -> step RI_mean=3.635%, step RI_p95=13.005% | real dev RI_p95=5.215%
+  Injected halo 20.0% -> step RI_mean=4.846%, step RI_p95=17.340% | real dev RI_p95=7.711%
+[PASS] Ringing calibration monotonic and within +-20% at 2%, 5%, 10%
+[CHECK] Unprocessed dev floor: PSNR=24.8252 dB, Shuffled PSNR=10.1404 dB, Drop=14.6848 dB
+[PASS] Cross-sequence pair shuffle drops PSNR >= 8 dB
+  Dev floor summary: SSIM_3D=0.8470, SSIM_ch=0.7680, LPIPS=0.3262, RI_p95=19.297%, EGR=0.3773
+[PASS] Built and verified 36 edge phantom images at C:\Users\ujjwa\Documents\CV\data\edge_phantom
+[CHECK] CPU vs GPU NAFNet: |PSNR_gpu - PSNR_cpu|=0.000100 dB, PSNR(gpu,cpu)=71.87 dB
+[CHECK] CPU timer repeatability (5 imgs x 2 runs): 13.008s vs 12.404s (diff=4.76%)
+[PASS] CPU/GPU consistency and CPU timer repeatability verified
+
+=== GATE 1 PASSED! Saved C:\Users\ujjwa\Documents\CV\results\phase1\phase1_gate.json ===

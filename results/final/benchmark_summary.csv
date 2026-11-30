@@ -1,0 +1,4 @@
+﻿Model,PSNR_dB,SSIM,FPS
+NAFNet-width32,32.8820,0.938568,2.26
+DeblurGAN-v2-Inception,21.7586,0.759875,7.13
+DeblurGAN-v2-MobileNet,24.6310,0.773303,26.17

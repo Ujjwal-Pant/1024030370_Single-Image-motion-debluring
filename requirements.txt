@@ -1,0 +1,29 @@
+# Core PyTorch + CUDA 11.3 stack (tested on Python 3.9.13 / Windows, RTX 4050)
+# For GPU support, install PyTorch 1.11.0+cu113 from:
+#   pip install torch==1.11.0+cu113 torchvision==0.12.0+cu113 --extra-index-url https://download.pytorch.org/whl/cu113
+torch==1.11.0
+torchvision==0.12.0
+
+# Numerical & scientific computing
+numpy==1.23.5
+scipy==1.13.1
+scikit-image==0.24.0
+
+# Vision, metrics & model profiling
+opencv-python==5.1.0.95
+pillow==11.3.0
+lpips==0.1.4
+thop==0.1.1.post2209072238
+pretrainedmodels==0.7.4
+albumentations==2.0.8
+
+# Plotting, configuration & utilities
+matplotlib==3.9.4
+PyYAML==6.0.3
+tqdm==4.70.1
+addict==2.4.0
+lmdb==3.0.0
+yapf==0.43.0
+requests==2.32.5
+future==1.0.0
+munch==4.0.0

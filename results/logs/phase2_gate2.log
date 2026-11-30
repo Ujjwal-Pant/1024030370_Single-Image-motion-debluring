@@ -1,0 +1,60 @@
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+Loading model from: C:\Users\ujjwa\Documents\CV\.venv\lib\site-packages\lpips\weights\v0.1\alex.pth
+
+[RESUME] Sec 5.6 already decided in config: {'threshold_eq_halo_pct': 5.0, 'confirmed_target': 'residual_blur', 'dev_p95_eq_halo_pct': 4.63721583636662}
+
+[RESUME] Loaded 5555 baseline test rows from C:\Users\ujjwa\Documents\CV\results\phase2\test_per_image_baselines.csv
+
+=== Reproduction Check (1,111 GoPro Test Pairs) ===
+  A_unprocessed    | PSNR=25.6401 | SSIM3D=0.8597 | SSIM_ch=0.7903 | LPIPS=0.2910 | RI_mean=1.818% | RI_p95=10.501% | EGR=0.5131
+  B_mobilenet      | PSNR=26.8647 | SSIM3D=0.8796 | SSIM_ch=0.8197 | LPIPS=0.1596 | RI_mean=1.247% | RI_p95=7.326% | EGR=0.7375
+  C_inception      | PSNR=29.2118 | SSIM3D=0.9204 | SSIM_ch=0.8790 | LPIPS=0.1152 | RI_mean=0.591% | RI_p95=3.323% | EGR=0.8486
+  D_nafnet_tlc     | PSNR=32.8705 | SSIM3D=0.9606 | SSIM_ch=0.9378 | LPIPS=0.0927 | RI_mean=0.156% | RI_p95=0.471% | EGR=0.9352
+  D_nafnet_notlc   | PSNR=32.2939 | SSIM3D=0.9563 | SSIM_ch=0.9316 | LPIPS=0.0975 | RI_mean=0.189% | RI_p95=0.627% | EGR=0.9249
+
+--- Measuring CPU runtime & MACs/Params ---
+C:\Users\ujjwa\Documents\CV\.venv\lib\site-packages\torch\nn\functional.py:3704: UserWarning: nn.functional.upsample is deprecated. Use nn.functional.interpolate instead.
+  warnings.warn("nn.functional.upsample is deprecated. Use nn.functional.interpolate instead.")
+  B_mobilenet      | CPU median=1.269s (IQR=0.052s) | GMACs=54.47 | Params=3.12M
+  C_inception      | CPU median=3.622s (IQR=0.247s) | GMACs=684.55 | Params=66.59M
+  D_nafnet_tlc     | CPU median=13.298s (IQR=1.528s) | GMACs=258.32 | Params=17.06M
+  D_nafnet_notlc   | CPU median=10.104s (IQR=1.562s) | GMACs=224.56 | Params=17.06M
+
+--- Running 36-image Edge Phantom & 1,111-image Sharp-Input Control ---
+  Sharp-input [B_mobilenet   ]: PSNR=44.48 dB, RI_p95=0.638%, EGR=1.0408
+  Sharp-input [C_inception   ]: PSNR=50.43 dB, RI_p95=0.017%, EGR=1.0101
+  Sharp-input [D_nafnet_tlc  ]: PSNR=45.48 dB, RI_p95=1.097%, EGR=1.0218
+
+=== O2 Audit (Test Split) ===
+{
+  "nafnet_top10_ring_in_low10_psnr_frac": 0.32142857142857145,
+  "nafnet_top_decile_overshoot_share": 0.6644916626423031,
+  "discordance_nafnet_vs_inception": {
+    "mean": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0
+  },
+  "discordance_nafnet_vs_mobilenet": {
+    "mean": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0
+  },
+  "discordance_inception_vs_mobilenet": {
+    "mean": 0.0063006300630063005,
+    "ci_lo": 0.0,
+    "ci_hi": 0.012479201331114808
+  },
+  "model_level_spearman_rho_psnr_vs_ri": -1.0,
+  "model_level_psnr": [
+    26.864735837136532,
+    29.211849097233525,
+    32.87048495615242
+  ],
+  "model_level_ri_p95": [
+    7.325956106554161,
+    3.322521046949605,
+    0.4713314715979491
+  ]
+}
+
+=== PHASE 2 COMPLETE! Saved C:\Users\ujjwa\Documents\CV\results\phase2\phase2_gate.json ===
