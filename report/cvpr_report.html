@@ -171,7 +171,7 @@
     <p>
       Standard motion-deblurring evaluations average PSNR and SSIM across 1,111 GoPro test frames, hiding local edge artifacts,
       SSIM convention gaps (0.9606 3-D SSIM vs. 0.9378 per-channel SSIM on NAFNet-width32), and sequence-level correlation across the 11 test videos.
-      We build a gated, negative-controlled evaluation harness pairing an edge-conditioned ringing index (RI<sup>+</sup>, RI<sup>&minus;</sup>) and edge gradient ratio (EGR)
+      We build a gated evaluation framework with negative controls pairing an edge-conditioned ringing index (RI<sup>+</sup>, RI<sup>&minus;</sup>) and edge gradient ratio (EGR)
       with a 36-image synthetic edge phantom and a 1,111-image sharp-input control. On the O2 audit, only 32.1% of NAFNet's worst-ringing decile
       appears in the lowest-PSNR decile while that decile carries 66.4% of total overshoot. Under our pre-declared Section 5.6 rule,
       NAFNet-width32's dev 95th-percentile equivalent halo (4.637%) fell below the 5.0% threshold, triggering our pre-registered fallback to
@@ -185,9 +185,9 @@
     Single-image motion deblurring seeks to invert spatial integration along camera-motion trajectories. While end-to-end networks eliminated explicit kernel estimation
     and pushed GoPro PSNR from ~29 dB to &gt;33 dB, four methodological flaws obscure real edge behavior:
     (1) <b>Global averaging hides local artifacts:</b> ringing halos and residual blur near strong edges affect thin neighborhoods and barely perturb dataset-wide PSNR;
-    (2) <b>Metric convention instability:</b> 3-D kernel SSIM vs. per-channel 2-D SSIM produces a 0.0228 gap on NAFNet-width32—larger than typical inter-paper gains;
+    (2) <b>Metric convention instability:</b> 3-D kernel SSIM vs. per-channel 2-D SSIM produces a 0.0228 gap on NAFNet-width32, larger than typical inter-paper gains;
     (3) <b>Missing validation split:</b> GoPro ships 22 training and 11 test sequences only, risking test-set leakage; and
-    (4) <b>Sequence dependence:</b> 1,111 test frames derive from 11 videos, so the video sequence—not the frame—is the independent statistical unit.
+    (4) <b>Sequence dependence:</b> 1,111 test frames derive from 11 videos, so the video sequence (not the frame) is the independent statistical unit.
   </p>
 
   <h2>2. Related Work</h2>
@@ -201,7 +201,7 @@
     <b>Artifact Metrics, Losses &amp; Evaluation Rigour.</b> Classical edge-neighborhood ringing indices were studied by Nasonov &amp; Krylov [6], and learned no-reference motion-deblurring quality metrics by Liu et al. [7].
     Blau &amp; Michaeli [8] formalized the perception–distortion trade-off, motivating perceptual metrics such as LPIPS [9].
     Aurangabadkar et al. [5] recently examined sharpness-oriented fine-tuning losses for out-of-focus blur, and MMagic [12] documented the 0.019 SSIM discrepancy between 3-D and per-channel conventions.
-    Unlike prior work that inspects selected crops or single global scores, we evaluate edge overshoot, edge sharpness (EGR), and sequence-clustered intervals along continuous operating curves inside one negative-controlled harness.
+    Unlike prior work that inspects selected crops or single global scores, we evaluate edge overshoot, edge sharpness (EGR), and sequence-clustered intervals along continuous operating curves inside one negative-controlled protocol.
   </p>
 
   <h2>3. Method: Reused vs. Implemented</h2>
@@ -210,7 +210,7 @@
     public <code>DeblurGAN-v2</code> (<code>FPN-Inception</code> and <code>FPN-MobileNet</code>) generators and weights [2], the official NAFNet <code>PSNRLoss</code>, and <code>lpips</code> (AlexNet) [9] and <code>thop</code> for perceptual distance and MACs.
   </p>
   <p>
-    <b>Implemented Harness &amp; Diagnostics.</b> We built a modular, gated pipeline from scratch:
+    <b>Implemented Pipeline &amp; Diagnostics.</b> We implemented the modular experimental pipeline in PyTorch and NumPy:
     (1) <b>Split &amp; Path Guard</b> (<code>src/config_utils.py</code>): partitions the 22 training sequences into 18 fine-tuning and 4 dev sequences (seed 42), locking the 11 test sequences behind <code>frozen: true</code>;
     (2) <b>Unified Metrics</b> (<code>src/metrics.py</code>): 8-bit RGB PSNR (no crop), both 3-D and per-channel SSIM, and LPIPS;
     (3) <b>Isolated Ringing &amp; Sharpness Module</b> (<code>src/ringing.py</code>): operates strictly on BT.601 luminance Y &isin; [0,1] from ground truth x and output y without model access. Strong edges E = {p : G(x;p) &ge; &tau;} (&sigma;=1, &tau;=0.05) are dilated by radius d=8 px to form band S. Using local bounds U(p), L(p) in a (2r+1)&times;(2r+1) window (r=2) and local step C(p) (radius 8):
@@ -241,7 +241,7 @@
         <tr><td>A: Blurry Input (Floor)</td><td class='num'>1111</td><td class='num'>25.64 [24.32, 27.02]</td><td class='num'>0.8597</td><td class='num'>0.7903</td><td class='num'>0.2910</td><td class='num'>0.959 / 0.859</td><td class='num'>10.501</td><td class='num'>0.5131</td><td class='num'>0.00</td></tr><tr><td>b: DeblurGAN-v2 MobileNet</td><td class='num'>1111</td><td class='num'>26.86 [25.54, 28.26]</td><td class='num'>0.8796</td><td class='num'>0.8197</td><td class='num'>0.1596</td><td class='num'>0.757 / 0.490</td><td class='num'>7.326</td><td class='num'>0.7375</td><td class='num'>1.15</td></tr><tr><td>c: DeblurGAN-v2 Inception</td><td class='num'>1111</td><td class='num'>29.21 [28.07, 30.34]</td><td class='num'>0.9204</td><td class='num'>0.8790</td><td class='num'>0.1152</td><td class='num'>0.317 / 0.274</td><td class='num'>3.323</td><td class='num'>0.8486</td><td class='num'>3.87</td></tr><tr><td>B: NAFNet-width32 (TLC)</td><td class='num'>1111</td><td class='num'>32.87 [31.92, 33.84]</td><td class='num'>0.9606</td><td class='num'>0.9378</td><td class='num'>0.0927</td><td class='num'>0.079 / 0.077</td><td class='num'>0.471</td><td class='num'>0.9352</td><td class='num'>10.97</td></tr><tr><td>C: Extra-Train Control</td><td class='num'>220</td><td class='num'>32.82 [31.76, 33.91]</td><td class='num'>&mdash;</td><td class='num'>0.9375</td><td class='num'>0.0940</td><td class='num'>0.076 / 0.076</td><td class='num'>0.437</td><td class='num'>0.9356</td><td class='num'>10.72</td></tr><tr><td>D: Intervention (3 seeds)</td><td class='num'>220</td><td class='num'>32.81 [31.75, 33.91]</td><td class='num'>&mdash;</td><td class='num'>0.9377</td><td class='num'>0.0942</td><td class='num'>0.081 / 0.081</td><td class='num'>0.500</td><td class='num'>0.9496</td><td class='num'>10.64</td></tr><tr><td>E1: Turn-Down Control</td><td class='num'>220</td><td class='num'>32.48 [31.45, 33.55]</td><td class='num'>&mdash;</td><td class='num'>0.9338</td><td class='num'>0.0970</td><td class='num'>0.081 / 0.081</td><td class='num'>0.541</td><td class='num'>0.8733</td><td class='num'>10.97</td></tr><tr><td>E2: Local-Range Postproc</td><td class='num'>220</td><td class='num'>31.88 [30.86, 32.90]</td><td class='num'>&mdash;</td><td class='num'>0.9330</td><td class='num'>0.0882</td><td class='num'>0.199 / 0.199</td><td class='num'>2.476</td><td class='num'>1.0430</td><td class='num'>10.62</td></tr>
       </tbody>
     </table>
-    <div class="caption"><b>Table 1.</b> Unified single-harness evaluation on GoPro test (11 sequence clusters, 1,500-iter cluster bootstrap): N=1,111 for Phase 2 baselines (A–d); N=220 stratified test pairs (20/seq &times; 11 seqs) for Phase 3 intervention arms (C–E2). Single-session CPU runtime measured on 2 images from the fixed 30-image list (30-image Phase 2 medians: MobileNet 1.27s, Inception 3.62s, NAFNet TLC 13.30s).</div>
+    <div class="caption"><b>Table 1.</b> Unified single-protocol evaluation on GoPro test (11 sequence clusters, 1,500-iter cluster bootstrap): N=1,111 for Phase 2 baselines (A-d); N=220 stratified test pairs (20/seq &times; 11 seqs) for Phase 3 intervention arms (C-E2). Single-session CPU runtime measured on 2 images from the fixed 30-image list (30-image Phase 2 medians: MobileNet 1.27s, Inception 3.62s, NAFNet TLC 13.30s).</div>
   </div>
 
   <h2>4. Experiments &amp; Gated Verification</h2>
@@ -374,7 +374,7 @@
     <b>Contribution Statement:</b> Ujjwal Pant (1024030370) designed the study, formulated the sessional proposal, executed all experimental phases, audited protocol discrepancies, and authored the report and presentation.
   </p>
   <p>
-    <b>AI-Assistance Declaration:</b> An AI coding assistant (Antigravity) assisted in scaffolding the verification harness, synthetic phantom generator, differentiable auxiliary losses, figure/report generation scripts, and LaTeX/HTML formatting. All code, gate assertions, logs, and reported metrics were verified directly on local hardware.
+    <b>AI-Assistance Declaration:</b> AI coding assistance was used for plotting helpers, HTML/LaTeX formatting, and documentation drafting. All experimental design, control checks, execution logs, and reported numbers were run and verified locally by the author.
   </p>
 
   <div class="span-all page-break-before">

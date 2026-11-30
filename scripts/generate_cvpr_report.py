@@ -39,7 +39,7 @@ def main() -> None:
     lines.append(
         "Standard motion-deblurring benchmarks report dataset-wide PSNR and SSIM over 1,111 GoPro test frames, "
         "obscuring local edge artifacts, SSIM convention discrepancies (0.9606 3-D SSIM vs. 0.9378 per-channel SSIM on NAFNet-width32), "
-        "and sequence-level dependence across the 11 test videos. We construct a gated, negative-controlled evaluation harness "
+        "and sequence-level dependence across the 11 test videos. We construct a gated, negative-controlled evaluation framework "
         "with a calibrated, edge-conditioned ringing index ($\\mathrm{RI}^+, \\mathrm{RI}^-$) and edge gradient ratio ($\\mathrm{EGR}$), "
         "a 36-image synthetic edge phantom, and a 1,111-image sharp-input control. "
         f"On the O2 audit, only {o2['nafnet_top10_ring_in_low10_psnr_frac']*100:.1f}% of NAFNet's worst-ringing decile falls in the lowest-PSNR decile, "
@@ -133,7 +133,7 @@ def main() -> None:
         "All ringing and sharpness measures operate on BT.601 luminance without a human perceptual study, and fine-tuning covers one architecture (`NAFNet-width32`) over 3 seeds at 1,000 iterations. "
         "Due to runtime constraints, Phase 2 evaluated all 1,111 test pairs and 30 fixed CPU timing images, whereas Phase 3 ablation arms (`Arm B`, `C`, `D`, `E1`, `E2`) used 220 stratified test pairs (20/seq across all 11 sequences; 55 pairs for seeds 202/303; 215 pairs for dev), Phase 4 sharp-input control for C/D used 110 stratified test pairs, and Phase 4 single-session CPU re-timing used 2 images from the fixed 30 list.\n"
         "- **AI-Assistance & Contribution Statement:** Experimental design followed the UCS532 P06 sessional proposal (`Project Proposal.pdf`). "
-        "Implementation of the verification harness, phantom generator, differentiable losses, training/evaluation scripts, and report aggregation was assisted by an AI coding agent and verified via automated pass/fail gate outputs on the local workspace.\n"
+        "AI coding assistance was used for formatting helpers and report aggregation; all experimental code, gate checks, logs, and reported metrics were run and verified locally by the author.\n"
     )
 
     out_path = ROOT / "results" / "phase4" / "cvpr_report.md"

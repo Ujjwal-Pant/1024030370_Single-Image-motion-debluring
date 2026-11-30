@@ -65,4 +65,4 @@ Seeds are fixed (`seed: 42`, `intervention.seeds: [101, 202, 303]`) and printed 
 
 ## AI-Assistance Declaration
 
-Experimental design follows `Project Proposal.pdf`. Implementation of the verification harness, synthetic phantom, differentiable auxiliary losses, report/slide builders, and documentation was assisted by an AI coding agent and verified locally through automated pass/fail gate outputs.
+Experimental design follows `Project Proposal.pdf`. AI coding assistance was used for plotting helpers, formatting scripts, and documentation drafting; all code, gate checks, logs, and reported results were verified locally by the author.

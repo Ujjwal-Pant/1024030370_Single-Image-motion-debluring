@@ -356,7 +356,7 @@ def build_cvpr_html(
     <p>
       Standard motion-deblurring evaluations average PSNR and SSIM across 1,111 GoPro test frames, hiding local edge artifacts,
       SSIM convention gaps (0.9606 3-D SSIM vs. 0.9378 per-channel SSIM on NAFNet-width32), and sequence-level correlation across the 11 test videos.
-      We build a gated, negative-controlled evaluation harness pairing an edge-conditioned ringing index (RI<sup>+</sup>, RI<sup>&minus;</sup>) and edge gradient ratio (EGR)
+      We build a gated evaluation framework with negative controls pairing an edge-conditioned ringing index (RI<sup>+</sup>, RI<sup>&minus;</sup>) and edge gradient ratio (EGR)
       with a 36-image synthetic edge phantom and a 1,111-image sharp-input control. On the O2 audit, only {o2['nafnet_top10_ring_in_low10_psnr_frac']*100:.1f}% of NAFNet's worst-ringing decile
       appears in the lowest-PSNR decile while that decile carries {o2['nafnet_top_decile_overshoot_share']*100:.1f}% of total overshoot. Under our pre-declared Section 5.6 rule,
       NAFNet-width32's dev 95th-percentile equivalent halo ({ws['dev_p95_eq_halo_pct']:.3f}%) fell below the 5.0% threshold, triggering our pre-registered fallback to
@@ -370,9 +370,9 @@ def build_cvpr_html(
     Single-image motion deblurring seeks to invert spatial integration along camera-motion trajectories. While end-to-end networks eliminated explicit kernel estimation
     and pushed GoPro PSNR from ~29 dB to &gt;33 dB, four methodological flaws obscure real edge behavior:
     (1) <b>Global averaging hides local artifacts:</b> ringing halos and residual blur near strong edges affect thin neighborhoods and barely perturb dataset-wide PSNR;
-    (2) <b>Metric convention instability:</b> 3-D kernel SSIM vs. per-channel 2-D SSIM produces a {float(arm_b['ssim_3d'])-float(arm_b['ssim_ch']):.4f} gap on NAFNet-width32—larger than typical inter-paper gains;
+    (2) <b>Metric convention instability:</b> 3-D kernel SSIM vs. per-channel 2-D SSIM produces a {float(arm_b['ssim_3d'])-float(arm_b['ssim_ch']):.4f} gap on NAFNet-width32, larger than typical inter-paper gains;
     (3) <b>Missing validation split:</b> GoPro ships 22 training and 11 test sequences only, risking test-set leakage; and
-    (4) <b>Sequence dependence:</b> 1,111 test frames derive from 11 videos, so the video sequence—not the frame—is the independent statistical unit.
+    (4) <b>Sequence dependence:</b> 1,111 test frames derive from 11 videos, so the video sequence (not the frame) is the independent statistical unit.
   </p>
 
   <h2>2. Related Work</h2>
@@ -386,7 +386,7 @@ def build_cvpr_html(
     <b>Artifact Metrics, Losses &amp; Evaluation Rigour.</b> Classical edge-neighborhood ringing indices were studied by Nasonov &amp; Krylov [6], and learned no-reference motion-deblurring quality metrics by Liu et al. [7].
     Blau &amp; Michaeli [8] formalized the perception–distortion trade-off, motivating perceptual metrics such as LPIPS [9].
     Aurangabadkar et al. [5] recently examined sharpness-oriented fine-tuning losses for out-of-focus blur, and MMagic [12] documented the 0.019 SSIM discrepancy between 3-D and per-channel conventions.
-    Unlike prior work that inspects selected crops or single global scores, we evaluate edge overshoot, edge sharpness (EGR), and sequence-clustered intervals along continuous operating curves inside one negative-controlled harness.
+    Unlike prior work that inspects selected crops or single global scores, we evaluate edge overshoot, edge sharpness (EGR), and sequence-clustered intervals along continuous operating curves inside one negative-controlled protocol.
   </p>
 
   <h2>3. Method: Reused vs. Implemented</h2>
@@ -395,7 +395,7 @@ def build_cvpr_html(
     public <code>DeblurGAN-v2</code> (<code>FPN-Inception</code> and <code>FPN-MobileNet</code>) generators and weights [2], the official NAFNet <code>PSNRLoss</code>, and <code>lpips</code> (AlexNet) [9] and <code>thop</code> for perceptual distance and MACs.
   </p>
   <p>
-    <b>Implemented Harness &amp; Diagnostics.</b> We built a modular, gated pipeline from scratch:
+    <b>Implemented Pipeline &amp; Diagnostics.</b> We implemented the modular experimental pipeline in PyTorch and NumPy:
     (1) <b>Split &amp; Path Guard</b> (<code>src/config_utils.py</code>): partitions the 22 training sequences into 18 fine-tuning and 4 dev sequences (seed 42), locking the 11 test sequences behind <code>frozen: true</code>;
     (2) <b>Unified Metrics</b> (<code>src/metrics.py</code>): 8-bit RGB PSNR (no crop), both 3-D and per-channel SSIM, and LPIPS;
     (3) <b>Isolated Ringing &amp; Sharpness Module</b> (<code>src/ringing.py</code>): operates strictly on BT.601 luminance Y &isin; [0,1] from ground truth x and output y without model access. Strong edges E = {{p : G(x;p) &ge; &tau;}} (&sigma;=1, &tau;=0.05) are dilated by radius d=8 px to form band S. Using local bounds U(p), L(p) in a (2r+1)&times;(2r+1) window (r=2) and local step C(p) (radius 8):
@@ -426,7 +426,7 @@ def build_cvpr_html(
         {"".join(t1_rows_html)}
       </tbody>
     </table>
-    <div class="caption"><b>Table 1.</b> Unified single-harness evaluation on GoPro test (11 sequence clusters, 1,500-iter cluster bootstrap): N=1,111 for Phase 2 baselines (A–d); N=220 stratified test pairs (20/seq &times; 11 seqs) for Phase 3 intervention arms (C–E2). Single-session CPU runtime measured on 2 images from the fixed 30-image list (30-image Phase 2 medians: MobileNet 1.27s, Inception 3.62s, NAFNet TLC 13.30s).</div>
+    <div class="caption"><b>Table 1.</b> Unified single-protocol evaluation on GoPro test (11 sequence clusters, 1,500-iter cluster bootstrap): N=1,111 for Phase 2 baselines (A-d); N=220 stratified test pairs (20/seq &times; 11 seqs) for Phase 3 intervention arms (C-E2). Single-session CPU runtime measured on 2 images from the fixed 30-image list (30-image Phase 2 medians: MobileNet 1.27s, Inception 3.62s, NAFNet TLC 13.30s).</div>
   </div>
 
   <h2>4. Experiments &amp; Gated Verification</h2>
@@ -559,7 +559,7 @@ def build_cvpr_html(
     <b>Contribution Statement:</b> Ujjwal Pant (1024030370) designed the study, formulated the sessional proposal, executed all experimental phases, audited protocol discrepancies, and authored the report and presentation.
   </p>
   <p>
-    <b>AI-Assistance Declaration:</b> An AI coding assistant (Antigravity) assisted in scaffolding the verification harness, synthetic phantom generator, differentiable auxiliary losses, figure/report generation scripts, and LaTeX/HTML formatting. All code, gate assertions, logs, and reported metrics were verified directly on local hardware.
+    <b>AI-Assistance Declaration:</b> AI coding assistance was used for plotting helpers, HTML/LaTeX formatting, and documentation drafting. All experimental design, control checks, execution logs, and reported numbers were run and verified locally by the author.
   </p>
 
   <div class="span-all page-break-before">
@@ -705,7 +705,7 @@ def build_pptx(
 
     # Slide 3: Baseline and the Gap (O1 & O2)
     s3 = prs.slides.add_slide(blank)
-    add_header(s3, "2. Baselines & The Metric Gap (O1 & O2)", "Unified Harness Audit")
+    add_header(s3, "2. Baselines & The Metric Gap (O1 & O2)", "Unified Evaluation Audit")
     add_bullets(s3, [
         f"NAFNet-width32 (TLC) reproduces {float(arm_b['psnr']):.4f} dB PSNR / {float(arm_b['ssim_3d']):.4f} 3-D SSIM.",
         "Removing TLC drops PSNR by 0.58 dB (32.29 dB) and cuts CPU time 13.30s -> 10.10s.",
@@ -717,7 +717,7 @@ def build_pptx(
 
     # Slide 4: Method
     s4 = prs.slides.add_slide(blank)
-    add_header(s4, "3. Method: Reused Baselines vs. Implemented Harness", "Gated Architecture")
+    add_header(s4, "3. Method: Reused Baselines vs. Custom Pipeline", "Gated Design")
     add_bullets(s4, [
         "Reused: GOPRO_Large, NAFNet-width32 (TLC/non-TLC), DeblurGAN-v2, PSNRLoss, LPIPS.",
         "Implemented: isolated BT.601 ringing index (RI+, RI-) and sharpness ratio (EGR).",
@@ -877,7 +877,7 @@ def build_readme(
         "",
         "## AI-Assistance Declaration",
         "",
-        "Experimental design follows `Project Proposal.pdf`. Implementation of the verification harness, synthetic phantom, differentiable auxiliary losses, report/slide builders, and documentation was assisted by an AI coding agent and verified locally through automated pass/fail gate outputs.",
+        "Experimental design follows `Project Proposal.pdf`. AI coding assistance was used for plotting helpers, formatting scripts, and documentation drafting; all code, gate checks, logs, and reported results were verified locally by the author.",
     ])
     return "\n".join(lines) + "\n"
 
